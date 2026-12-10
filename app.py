@@ -13,7 +13,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 
 # ==============================================================================
-# 1. KONFIGURASI HALAMAN & GAYA VISUAL (DARK ACADEMIA + ANIMASI PER TAB)
+# 1. KONFIGURASI HALAMAN & GAYA VISUAL (DARK ACADEMIA SENADA)
 # ==============================================================================
 st.set_page_config(
     page_title="Laboratorium Klasifikasi Material Berdasarkan Sifat Fisis",
@@ -65,94 +65,66 @@ st.markdown("""
         box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65) !important;
     }
 
-    .block-container p:not(.hero-wrapper *):not(.anim-strip *),
-    .block-container span:not(.hero-wrapper *):not(.anim-strip *):not([data-baseweb="tag"] *):not(button[kind="primary"] *):not([data-testid="stIconMaterial"]),
+    .block-container p:not(.hero-wrapper *),
+    .block-container span:not(.hero-wrapper *):not([data-baseweb="tag"] *):not(button[kind="primary"] *):not([data-testid="stIconMaterial"]),
     .block-container li:not(.hero-wrapper *),
     .block-container label,
-    .block-container div:not(.hero-wrapper):not(.hero-wrapper *):not(.anim-strip):not(.anim-strip *),
+    .block-container div:not(.hero-wrapper):not(.hero-wrapper *),
     .block-container h1:not(.hero-wrapper *),
     .block-container h2:not(.hero-wrapper *),
     .block-container h3:not(.hero-wrapper *) {
         color: #2B2118 !important;
     }
 
-    /* Animasi Keyframes Dark Academia */
-    @keyframes floatBob {
+    /* =========================================================================
+       ANIMASI KHUSUS DI DALAM POP-UP TUTORIAL (SENADA DARK ACADEMIA)
+       ========================================================================= */
+    @keyframes tutPopSlide {
+        0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes tutFloatIcon {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-6px); }
+        50% { transform: translateY(-5px); }
     }
-    @keyframes barWave {
-        0%, 100% { height: 6px; }
-        50% { height: 22px; }
+    @keyframes tutWavePulse {
+        0%, 100% { height: 7px; opacity: 0.65; }
+        50% { height: 22px; opacity: 1; }
     }
-    @keyframes pulseBorder {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(124, 45, 18, 0.25); }
-        50% { box-shadow: 0 0 14px 3px rgba(182, 143, 84, 0.45); }
-    }
-    @keyframes fadeSlide {
-        from { opacity: 0; transform: translateY(6px); }
-        to { opacity: 1; transform: translateY(0); }
+    @keyframes tutGoldGlow {
+        0%, 100% { box-shadow: 0 4px 14px rgba(124, 45, 18, 0.14); }
+        50% { box-shadow: 0 6px 22px rgba(182, 143, 84, 0.38); }
     }
 
-    .anim-bob {
-        animation: floatBob 2.8s ease-in-out infinite;
-    }
-    .anim-strip {
-        background: linear-gradient(90deg, #2A2018 0%, #3B2C20 55%, #231A13 100%) !important;
-        border: 1.5px solid #B68F54 !important;
-        border-radius: 6px;
-        padding: 0.75rem 1.2rem;
-        margin-bottom: 1rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        animation: pulseBorder 3.2s infinite;
-    }
-    .anim-strip-text {
-        color: #F3E5AB !important;
-        font-size: 0.92rem;
-    }
-    .anim-bars {
-        display: flex;
-        align-items: flex-end;
-        gap: 4px;
-        height: 22px;
-    }
-    .anim-bars span {
-        display: inline-block;
-        width: 4px;
-        background: #D4AF37 !important;
-        border-radius: 2px;
-        animation: barWave 1.1s ease-in-out infinite;
-    }
-    .anim-bars span:nth-child(2) { animation-delay: 0.15s; }
-    .anim-bars span:nth-child(3) { animation-delay: 0.3s; }
-    .anim-bars span:nth-child(4) { animation-delay: 0.45s; }
-    .anim-bars span:nth-child(5) { animation-delay: 0.6s; }
-
-    /* Styling Dialog / Pop-up Tutorial */
     div[data-testid="stDialog"] div[role="dialog"] {
         background-color: #F4ECE1 !important;
         border: 2.5px solid #8C6D46 !important;
         border-radius: 8px !important;
         color: #2B2118 !important;
+        animation: tutPopSlide 0.35s ease-out;
     }
     div[data-testid="stDialog"] p,
     div[data-testid="stDialog"] h1,
     div[data-testid="stDialog"] h2,
     div[data-testid="stDialog"] h3,
     div[data-testid="stDialog"] li,
-    div[data-testid="stDialog"] span:not(button[kind="primary"] *) {
+    div[data-testid="stDialog"] span:not(button[kind="primary"] *):not(.tut-badge):not(.tut-wave span) {
         color: #2B2118 !important;
     }
     .tut-card {
-        background-color: #FAF5EC !important;
-        border: 1.5px solid #B68F54 !important;
+        background: linear-gradient(180deg, #FAF5EC 0%, #EFE2CE 100%) !important;
+        border: 1.5px solid #8C6D46 !important;
         border-left: 6px solid #7C2D12 !important;
         border-radius: 6px;
-        padding: 1.1rem 1.25rem;
-        margin: 0.6rem 0 1rem 0;
-        animation: fadeSlide 0.35s ease-out;
+        padding: 1.15rem 1.35rem;
+        margin: 0.65rem 0 1rem 0;
+        animation: tutPopSlide 0.35s ease-out, tutGoldGlow 3s ease-in-out infinite;
+    }
+    .tut-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.45rem;
     }
     .tut-badge {
         display: inline-block;
@@ -160,19 +132,47 @@ st.markdown("""
         color: #F9F2E7 !important;
         font-family: 'Cinzel', serif !important;
         font-size: 0.78rem;
-        padding: 0.22rem 0.7rem;
+        padding: 0.25rem 0.75rem;
         border-radius: 3px;
         border: 1px solid #D4AF37 !important;
-        margin-bottom: 0.5rem;
     }
+    .tut-wave {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 22px;
+    }
+    .tut-wave span {
+        display: inline-block;
+        width: 4px;
+        background-color: #7C2D12 !important;
+        border-radius: 2px;
+        animation: tutWavePulse 1.1s ease-in-out infinite;
+    }
+    .tut-wave span:nth-child(2) { animation-delay: 0.15s; background-color: #8C6D46 !important; }
+    .tut-wave span:nth-child(3) { animation-delay: 0.3s; }
+    .tut-wave span:nth-child(4) { animation-delay: 0.45s; background-color: #8C6D46 !important; }
+    .tut-wave span:nth-child(5) { animation-delay: 0.6s; }
     .tut-heading {
         font-family: 'Cinzel', serif !important;
-        font-size: 1.15rem;
+        font-size: 1.18rem;
         font-weight: 800 !important;
         color: #3E2723 !important;
         margin-bottom: 0.45rem;
+        animation: tutFloatIcon 3s ease-in-out infinite;
+    }
+    .tut-tip-box {
+        font-size: 0.88rem;
+        background-color: #FAF5EC !important;
+        padding: 0.6rem 0.85rem;
+        border-radius: 4px;
+        border: 1px dashed #8C6D46 !important;
+        color: #2B2118 !important;
     }
 
+    /* =========================================================================
+       KOMPONEN HALAMAN UTAMA (BERSIH & SENADA DARK ACADEMIA)
+       ========================================================================= */
     div[data-testid="stVerticalBlockBorderWrapper"],
     div[data-testid="stForm"] {
         background-color: #FAF5EC !important;
@@ -489,6 +489,7 @@ CATEGORY_INFO = {
 
 TUTORIAL_STEPS = [
     {
+        "btn_label": "I. Beranda",
         "tahap": "TAHAP I DARI VI • MENU BERANDA",
         "judul": "1. Eksplorasi Katalog & Perbandingan Material",
         "menu_target": "Beranda",
@@ -500,6 +501,7 @@ TUTORIAL_STEPS = [
         "tips": "Gunakan tombol 'Simpan Hasil Perbandingan Ini ke Riwayat' jika ingin menyimpan hasil perbandingan untuk diunduh nanti."
     },
     {
+        "btn_label": "II. Data Material",
         "tahap": "TAHAP II DARI VI • MENU DATA MATERIAL",
         "judul": "2. Pencarian Spesimen, Input Baru & Save As File",
         "menu_target": "Data Material",
@@ -511,6 +513,7 @@ TUTORIAL_STEPS = [
         "tips": "Semua aktivitas yang Anda simpan akan terkumpul di tab 'Riwayat & Save As File'."
     },
     {
+        "btn_label": "III. Klasifikasi AI",
         "tahap": "TAHAP III DARI VI • MENU KLASIFIKASI",
         "judul": "3. Prediksi Golongan Material dengan Machine Learning",
         "menu_target": "Klasifikasi",
@@ -522,6 +525,7 @@ TUTORIAL_STEPS = [
         "tips": "Coba klik tombol 'Preset: Tungsten' atau 'Preset: Kaca Borosilikat' untuk melihat simulasi instan."
     },
     {
+        "btn_label": "IV. Visual & Kamera",
         "tahap": "TAHAP IV DARI VI • MENU VISUAL & KAMERA",
         "judul": "4. Pemindaian Permukaan via Webcam atau Unggah Foto",
         "menu_target": "Visual & Kamera",
@@ -532,16 +536,18 @@ TUTORIAL_STEPS = [
         "tips": "Pastikan pencahayaan cukup saat menggunakan mode Kamera Webcam Langsung."
     },
     {
+        "btn_label": "V. Simulasi Fisika",
         "tahap": "TAHAP V DARI VI • MENU SIMULASI & GRAFIK",
-        "judul": "5. 4 Simulasi Eksperimen Fisika & Animasi Gelombang/Osilasi",
+        "judul": "5. 4 Simulasi Eksperimen Fisika & Peta Ashby",
         "menu_target": "Simulasi & Grafik",
         "deskripsi": (
-            "Lakukan pengujian fisika secara interaktif dengan animasi bergerak pada setiap tab: <b>Gelombang Apung Archimedes</b>, "
-            "<b>Aliran Elektron Hukum Ohm</b>, <b>Osilasi Pegas Hukum Hooke</b>, <b>Peta Ashby & Radar</b>, serta <b>Gelombang Konduksi Panas</b>."
+            "Lakukan pengujian fisika secara interaktif pada 5 tab tersedia: <b>Uji Daya Apung Archimedes</b> (terapung/melayang/tenggelam), "
+            "<b>Rangkaian Listrik Hukum Ohm</b>, <b>Uji Tarik Hukum Hooke</b>, <b>Peta Ashby & Grafik Radar</b>, serta <b>Konduksi Panas</b>."
         ),
-        "tips": "Tekan tombol Play (▶) pada setiap grafik simulasi untuk melihat animasi gerakan fisika secara real-time."
+        "tips": "Ubah jenis fluida (Air Murni hingga Raksa) pada uji Archimedes untuk melihat perubahan posisi balok."
     },
     {
+        "btn_label": "VI. Panduan & About",
         "tahap": "TAHAP VI DARI VI • MENU PANDUAN & ABOUT US",
         "judul": "6. Flowchart Sistem, Evaluasi Model AI & Kuis",
         "menu_target": "Panduan & About Us",
@@ -842,7 +848,7 @@ def cari_flowchart_lokal() -> list[str]:
 
 
 # ==============================================================================
-# POP-UP DIALOG TUTORIAL INTERAKTIF (TAHAP I - VI)
+# POP-UP DIALOG TUTORIAL INTERAKTIF (TOMBOL PER TAHAP I - VI + ANIMASI)
 # ==============================================================================
 @st.dialog("Panduan Penggunaan Laboratorium (Tahap I – VI)", width="large")
 def tampilkan_popup_tutorial():
@@ -850,21 +856,35 @@ def tampilkan_popup_tutorial():
     total_steps = len(TUTORIAL_STEPS)
     current = TUTORIAL_STEPS[step_idx]
 
+    # Baris tombol langsung per tahap (Tahap I s.d. VI)
+    step_btn_cols = st.columns(total_steps)
+    for idx_s, st_info in enumerate(TUTORIAL_STEPS):
+        with step_btn_cols[idx_s]:
+            btn_kind = "primary" if idx_s == step_idx else "secondary"
+            if st.button(st_info["btn_label"], key=f"tut_step_btn_{idx_s}", type=btn_kind, width="stretch"):
+                st.session_state.tutorial_step = idx_s
+                st.rerun()
+
     st.progress((step_idx + 1) / total_steps)
+
+    # Kartu tutorial dengan animasi khusus di dalam pop-up
     st.markdown(f"""
     <div class="tut-card">
-        <div class="tut-badge">{current['tahap']}</div>
+        <div class="tut-header-row">
+            <span class="tut-badge">{current['tahap']}</span>
+            <div class="tut-wave"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
         <div class="tut-heading">{current['judul']}</div>
-        <div style="font-size:0.95rem; line-height:1.65; margin-bottom:0.65rem;">
+        <div style="font-size:0.95rem; line-height:1.65; margin-bottom:0.75rem; color:#2B2118 !important;">
             {current['deskripsi']}
         </div>
-        <div style="font-size:0.87rem; background:#EFE2CE; padding:0.55rem 0.8rem; border-radius:4px; border:1px dashed #8C6D46;">
+        <div class="tut-tip-box">
             <b>Tips Praktikum:</b> {current['tips']}
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-    c_prev, c_skip, c_go, c_next = st.columns([1, 1.1, 1.4, 1.1])
+    c_prev, c_skip, c_go, c_next = st.columns([1, 1.1, 1.5, 1.1])
     with c_prev:
         if st.button("◀ Kembali", disabled=(step_idx == 0), key="tut_prev", width="stretch"):
             st.session_state.tutorial_step -= 1
@@ -939,7 +959,7 @@ st.markdown("""
         <span class="hero-tag-item">200 Spesimen Arsip</span>
         <span class="hero-tag-item">Klasifikasi AI & Preset Lab</span>
         <span class="hero-tag-item">Save As Hasil Pencarian (.xlsx / .csv)</span>
-        <span class="hero-tag-item">Tutorial & Animasi Simulasi Fisika</span>
+        <span class="hero-tag-item">Tutorial Interaktif Tahap I–VI</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -955,7 +975,7 @@ for idx, item_name in enumerate(menu_items):
             st.rerun()
 
 with nav_cols[-1]:
-    if st.button("📖 Tutorial Web", key="btn_open_tutorial", width="stretch"):
+    if st.button("Tutorial Web", key="btn_open_tutorial", width="stretch"):
         st.session_state.tutorial_step = 0
         st.session_state.show_tutorial = True
         st.rerun()
@@ -969,7 +989,7 @@ st.markdown("<hr style='border: 1px solid #C5A880; margin: 0.9rem 0 1.2rem 0;'>"
 if menu == "Beranda":
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        st.markdown(f'<div class="blue-card anim-bob"><div class="kpi-label">Total Spesimen</div><div class="kpi-num">{len(df)} Data</div><div class="kpi-sub">Arsip aktif siap uji</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="blue-card"><div class="kpi-label">Total Spesimen</div><div class="kpi-num">{len(df)} Data</div><div class="kpi-sub">Arsip aktif siap uji</div></div>', unsafe_allow_html=True)
     with k2:
         st.markdown('<div class="blue-card"><div class="kpi-label">Golongan Material</div><div class="kpi-num">10 Kelas</div><div class="kpi-sub">Klasifikasi fisika lengkap</div></div>', unsafe_allow_html=True)
     with k3:
@@ -1058,7 +1078,7 @@ if menu == "Beranda":
     st.markdown("""
     <div class="section-box">
         <div class="section-box-title">Visualisasi Struktur 3D & Kurva Sebaran 10 Golongan</div>
-        <div class="section-box-sub">Putar model kisi kristal 3D atau tekan tombol Play untuk melihat animasi rotasi kisi atom.</div>
+        <div class="section-box-sub">Putar model kisi kristal 3D dengan mouse dan amati sebaran jumlah spesimen pada kurva di sampingnya.</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -1086,35 +1106,16 @@ if menu == "Beranda":
                 pts = np.array(grid)
                 warna_titik = ["#7C2D12" if (i % 2 == 0) else "#B68F54" for i in range(len(pts))]
 
-            frames_3d = []
-            for ang in np.linspace(0, 2 * np.pi, 24):
-                eye_x = 1.65 * np.cos(ang)
-                eye_y = 1.65 * np.sin(ang)
-                frames_3d.append(go.Frame(layout=dict(scene_camera=dict(eye=dict(x=eye_x, y=eye_y, z=1.1)))))
-
-            fig_3d = go.Figure(
-                data=[go.Scatter3d(
-                    x=pts[:, 0], y=pts[:, 1], z=pts[:, 2],
-                    mode="markers",
-                    marker=dict(size=10, color=warna_titik, opacity=0.95, line=dict(width=1.5, color="#F7F0E6"))
-                )],
-                frames=frames_3d
-            )
+            fig_3d = go.Figure(data=[go.Scatter3d(
+                x=pts[:, 0], y=pts[:, 1], z=pts[:, 2],
+                mode="markers",
+                marker=dict(size=10, color=warna_titik, opacity=0.95, line=dict(width=1.5, color="#F7F0E6"))
+            )])
             fig_3d.update_layout(
-                height=340, margin=dict(l=0, r=0, t=10, b=0),
+                height=320, margin=dict(l=0, r=0, t=10, b=0),
                 paper_bgcolor="#FAF5EC",
                 font=dict(family="Lora", size=12, color="#2B2118"),
-                scene=dict(xaxis_title="X", yaxis_title="Y", zaxis_title="Z"),
-                updatemenus=[dict(
-                    type="buttons",
-                    showactive=False,
-                    x=0.05, y=0.05,
-                    buttons=[dict(
-                        label="▶ Putar 3D",
-                        method="animate",
-                        args=[None, dict(frame=dict(duration=90, redraw=True), fromcurrent=True, loop=True)]
-                    )]
-                )]
+                scene=dict(xaxis_title="X", yaxis_title="Y", zaxis_title="Z")
             )
             st.plotly_chart(fig_3d, width="stretch")
 
@@ -1471,7 +1472,7 @@ elif menu == "Klasifikasi":
 
     with col_res:
         st.markdown(f"""
-        <div class="hero-wrapper anim-bob" style="padding: 1.5rem 1.2rem; margin-bottom: 0.9rem;">
+        <div class="hero-wrapper" style="padding: 1.5rem 1.2rem; margin-bottom: 0.9rem;">
             <div class="hero-sub-label">Hasil Prediksi Klasifikasi</div>
             <div class="hero-result-title">{pred_kelas}</div>
             <div class="hero-result-sub">Tingkat Keyakinan Model: <b>{skor_tertinggi:.1f}%</b></div>
@@ -1565,13 +1566,13 @@ elif menu == "Visual & Kamera":
             st.info("Aktifkan kamera webcam atau unggah foto untuk memulai analisis optik permukaan sampel.")
 
 # ==============================================================================
-# HALAMAN 5: SIMULASI & GRAFIK (DENGAN ANIMASI PERGERAKAN FISIKA DI SETIAP TAB)
+# HALAMAN 5: SIMULASI & GRAFIK
 # ==============================================================================
 elif menu == "Simulasi & Grafik":
     st.markdown("""
     <div class="section-box">
-        <div class="section-box-title">Laboratorium Simulasi Fisika & Animasi Interaktif</div>
-        <div class="section-box-sub">Tekan tombol Play (▶) pada setiap tab untuk melihat animasi gelombang fluida, aliran elektron, osilasi pegas naik-turun, dan rambatan gelombang panas.</div>
+        <div class="section-box-title">Laboratorium Simulasi Fisika & Grafik Analitik</div>
+        <div class="section-box-sub">Eksperimen fisika interaktif: Gaya Apung Archimedes, Rangkaian Listrik, Uji Tarik Hooke, dan Konduksi Panas.</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -1583,15 +1584,7 @@ elif menu == "Simulasi & Grafik":
         "Konduksi Panas"
     ])
 
-    # --- TAB 1: ANIMASI GELOMBANG AIR & BALOK APUNG NAIK-TURUN ---
     with tab_sim1:
-        st.markdown("""
-        <div class="anim-strip">
-            <span class="anim-strip-text"><b>Simulasi Gelombang Fluida & Osilasi Archimedes:</b> Permukaan fluida beriak dan balok berosilasi naik-turun sesuai kesetimbangan gaya apung.</span>
-            <div class="anim-bars"><span></span><span></span><span></span><span></span><span></span></div>
-        </div>
-        """, unsafe_allow_html=True)
-
         col_a1, col_a2 = st.columns([1, 1.3])
         with col_a1:
             mat_apung = st.selectbox("Pilih Spesimen Balok Uji:", df["Nama Material"].tolist(), index=3)
@@ -1629,50 +1622,21 @@ elif menu == "Simulasi & Grafik":
                 st.success("Hasil uji Archimedes berhasil disimpan!")
 
         with col_a2:
-            x_wave = np.linspace(1.0, 5.0, 80)
-            y_base = 0.05 if status_apung == "TENGGELAM" else (1.4 if status_apung == "MELAYANG" else 3.0 - (persen_tenggelam / 100.0) * 1.15)
-            amp_bob = 0.0 if status_apung == "TENGGELAM" else 0.14
-
-            def buat_trace_bejana(fase):
-                y_air = 3.0 + 0.08 * np.sin(2.5 * x_wave - fase)
-                yb = y_base + amp_bob * np.sin(fase)
-                # Poligon fluida bergelombang
-                poly_x = np.concatenate([[1.0], x_wave, [5.0, 1.0]])
-                poly_y = np.concatenate([[0.0], y_air, [0.0, 0.0]])
-                # Balok benda
-                bx = [2.25, 3.75, 3.75, 2.25, 2.25]
-                by = [yb, yb, yb + 1.15, yb + 1.15, yb]
-                return [
-                    go.Scatter(x=poly_x, y=poly_y, fill="toself", fillcolor="rgba(182, 143, 84, 0.28)", line=dict(color="#8C6D46", width=2.5), name="Fluida"),
-                    go.Scatter(x=bx, y=by, fill="toself", fillcolor="#7C2D12", line=dict(color="#2B2118", width=2.5), name="Spesimen"),
-                    go.Scatter(x=[3.0], y=[yb + 0.58], mode="text", text=[f"<b>{mat_apung[:14]}</b><br>{status_apung}"], textfont=dict(color="#F9F2E7", size=12), showlegend=False)
-                ]
-
-            frames_arch = [go.Frame(data=buat_trace_bejana(ph)) for ph in np.linspace(0, 2 * np.pi, 24)]
-            fig_bejana = go.Figure(data=buat_trace_bejana(0.0), frames=frames_arch)
+            y_bawah = 0.0 if status_apung == "TENGGELAM" else (1.5 if status_apung == "MELAYANG" else 3.0 - (persen_tenggelam / 100.0) * 1.2)
+            fig_bejana = go.Figure()
+            fig_bejana.add_shape(type="rect", x0=1, y0=0, x1=5, y1=3, fillcolor="rgba(182, 143, 84, 0.25)", line=dict(color="#8C6D46", width=2))
+            fig_bejana.add_shape(type="rect", x0=2.2, y0=y_bawah, x1=3.8, y1=y_bawah + 1.2, fillcolor="#7C2D12", line=dict(color="#2B2118", width=2))
+            fig_bejana.add_annotation(x=3, y=y_bawah + 0.6, text=f"<b>{mat_apung[:14]}</b><br>{status_apung}", showarrow=False, font=dict(color="#F9F2E7", size=12))
             fig_bejana.update_layout(
-                title="Animasi Gelombang Fluida & Balok Uji Archimedes",
-                xaxis=dict(range=[0.6, 5.4], showgrid=False, zeroline=False, showticklabels=False),
-                yaxis=dict(range=[-0.2, 4.6], showgrid=False, zeroline=False, title="Ketinggian Bejana"),
-                height=400, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
-                showlegend=False,
-                font=dict(family="Lora", size=12, color="#2B2118"),
-                updatemenus=[dict(
-                    type="buttons", showactive=False, x=0.02, y=1.12,
-                    buttons=[dict(label="▶ Jalankan Gelombang", method="animate", args=[None, dict(frame=dict(duration=75, redraw=True), fromcurrent=True, loop=True)])]
-                )]
+                title="Simulasi Visual Bejana Fluida",
+                xaxis=dict(range=[0, 6], showgrid=False, zeroline=False, showticklabels=False),
+                yaxis=dict(range=[-0.3, 4.6], showgrid=False, zeroline=False, title="Ketinggian Bejana"),
+                height=380, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
+                font=dict(family="Lora", size=12, color="#2B2118")
             )
             st.plotly_chart(fig_bejana, width="stretch")
 
-    # --- TAB 2: ANIMASI ALIRAN ELEKTRON RANGKAIAN LISTRIK ---
     with tab_sim2:
-        st.markdown("""
-        <div class="anim-strip">
-            <span class="anim-strip-text"><b>Simulasi Aliran Elektron & Kurva Hukum Ohm:</b> Partikel muatan bergerak sepanjang penghantar sesuai nilai konduktivitas listrik material.</span>
-            <div class="anim-bars"><span></span><span></span><span></span><span></span><span></span></div>
-        </div>
-        """, unsafe_allow_html=True)
-
         col_l1, col_l2 = st.columns([1, 1.3])
         with col_l1:
             mat_lis = st.selectbox("Pilih Batang Penghantar Uji:", df["Nama Material"].tolist(), index=2)
@@ -1687,57 +1651,24 @@ elif menu == "Simulasi & Grafik":
             st.metric("Arus Listrik Mengalir (I)", f"{arus_amp:.4f} Ampere" if arus_amp >= 0.001 else f"{arus_amp:.2e} Ampere")
             if arus_amp > 0.5:
                 st.success("**Lampu Indikator:** MENYALA TERANG (Konduktor Baik)")
-                speed_e = 1.0
-                bulb_color = "#D4AF37"
             elif arus_amp > 1e-5:
                 st.warning("**Lampu Indikator:** REDUP (Semikonduktor)")
-                speed_e = 0.35
-                bulb_color = "#B68F54"
             else:
                 st.info("**Lampu Indikator:** PADAM (Isolator Listrik)")
-                speed_e = 0.0
-                bulb_color = "#5C4632"
 
         with col_l2:
             v_arr = np.linspace(0, 24, 25)
             i_arr = v_arr / hambatan_ohm
-            frames_ohm = []
-            for step_v in np.linspace(0, 24, 20):
-                curr_i = step_v / hambatan_ohm
-                frames_ohm.append(go.Frame(data=[
-                    go.Scatter(x=v_arr, y=i_arr, mode="lines", line=dict(color="#7C2D12", width=3)),
-                    go.Scatter(x=[step_v], y=[curr_i], mode="markers", marker=dict(size=14, color=bulb_color, line=dict(width=2, color="#2B2118")))
-                ]))
-
-            fig_vi = go.Figure(
-                data=[
-                    go.Scatter(x=v_arr, y=i_arr, mode="lines", line=dict(color="#7C2D12", width=3), name="Kurva V-I"),
-                    go.Scatter(x=[volt], y=[arus_amp], mode="markers", marker=dict(size=14, color=bulb_color, line=dict(width=2, color="#2B2118")), name="Titik Operasi")
-                ],
-                frames=frames_ohm
-            )
+            fig_vi = px.line(x=v_arr, y=i_arr, markers=True, title=f"Kurva Karakteristik Hukum Ohm (V vs I) — {mat_lis}")
+            fig_vi.update_traces(line_color="#7C2D12", line_width=3)
             fig_vi.update_layout(
-                title=f"Animasi Kurva Karakteristik Hukum Ohm (V vs I) — {mat_lis}",
                 xaxis_title="Tegangan (Volt)", yaxis_title="Kuat Arus (Ampere)",
-                height=380, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
-                showlegend=False,
-                font=dict(family="Lora", size=12, color="#2B2118"),
-                updatemenus=[dict(
-                    type="buttons", showactive=False, x=0.02, y=1.14,
-                    buttons=[dict(label="▶ Simulasi Sapuan Tegangan", method="animate", args=[None, dict(frame=dict(duration=80, redraw=True), fromcurrent=True, loop=True)])]
-                )]
+                height=360, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
+                font=dict(family="Lora", size=12, color="#2B2118")
             )
             st.plotly_chart(fig_vi, width="stretch")
 
-    # --- TAB 3: ANIMASI OSILASI PEGAS NAIK-TURUN (HUKUM HOOKE) ---
     with tab_sim3:
-        st.markdown("""
-        <div class="anim-strip">
-            <span class="anim-strip-text"><b>Simulasi Osilasi Pegas Naik-Turun (Hukum Hooke):</b> Pegas spesimen bergetar harmonik vertikal sesuai kekakuan Modulus Young material.</span>
-            <div class="anim-bars"><span></span><span></span><span></span><span></span><span></span></div>
-        </div>
-        """, unsafe_allow_html=True)
-
         col_h1, col_h2 = st.columns([1, 1.3])
         with col_h1:
             mat_tarik = st.selectbox("Pilih Spesimen Uji Tarik:", df["Nama Material"].tolist(), index=11)
@@ -1754,41 +1685,17 @@ elif menu == "Simulasi & Grafik":
             st.info(f"Tegangan tarik bekerja: **{tegangan_mpa:.2f} MPa**")
 
         with col_h2:
-            # Animasi pegas naik-turun
-            amp_spring = float(np.clip(pertambahan_mm / 30.0, 0.15, 1.4))
-            n_coils = 14
-
-            def buat_pegas(phase):
-                y_end = -2.2 - amp_spring * (0.6 + 0.4 * np.sin(phase))
-                ys = np.linspace(0.0, y_end, n_coils * 4)
-                xs = 0.35 * np.sin(np.linspace(0, n_coils * 2 * np.pi, len(ys)))
-                xs[0], xs[-1] = 0.0, 0.0
-                bx = [-0.45, 0.45, 0.45, -0.45, -0.45]
-                by = [y_end - 0.65, y_end - 0.65, y_end, y_end, y_end - 0.65]
-                return [
-                    go.Scatter(x=[-0.8, 0.8], y=[0, 0], mode="lines", line=dict(color="#2B2118", width=6)),
-                    go.Scatter(x=xs, y=ys, mode="lines", line=dict(color="#8C6D46", width=3)),
-                    go.Scatter(x=bx, y=by, fill="toself", fillcolor="#7C2D12", line=dict(color="#2B2118", width=2)),
-                    go.Scatter(x=[0.0], y=[y_end - 0.33], mode="text", text=[f"<b>F = {gaya_n} N</b>"], textfont=dict(color="#F9F2E7", size=12))
-                ]
-
-            frames_spring = [go.Frame(data=buat_pegas(ph)) for ph in np.linspace(0, 2 * np.pi, 24)]
-            fig_hooke = go.Figure(data=buat_pegas(0.0), frames=frames_spring)
+            f_arr = np.linspace(0, 5000, 30)
+            dl_arr = ((f_arr / luas_batang) / mod_pa) * 1000.0
+            fig_hooke = px.line(x=dl_arr, y=f_arr, title=f"Kurva Regangan Elastis Hukum Hooke — {mat_tarik}")
+            fig_hooke.update_traces(line_color="#7C2D12", line_width=3)
             fig_hooke.update_layout(
-                title=f"Animasi Osilasi Pegas Naik-Turun — {mat_tarik}",
-                xaxis=dict(range=[-1.5, 1.5], showgrid=False, zeroline=False, showticklabels=False),
-                yaxis=dict(range=[-4.6, 0.4], showgrid=False, zeroline=False, title="Simpangan Vertikal"),
-                height=380, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
-                showlegend=False,
-                font=dict(family="Lora", size=12, color="#2B2118"),
-                updatemenus=[dict(
-                    type="buttons", showactive=False, x=0.02, y=1.14,
-                    buttons=[dict(label="▶ Gerakkan Naik-Turun", method="animate", args=[None, dict(frame=dict(duration=70, redraw=True), fromcurrent=True, loop=True)])]
-                )]
+                xaxis_title="Pertambahan Panjang ΔL (mm)", yaxis_title="Gaya Tarik F (Newton)",
+                height=360, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
+                font=dict(family="Lora", size=12, color="#2B2118")
             )
             st.plotly_chart(fig_hooke, width="stretch")
 
-    # --- TAB 4: PETA ASHBY & RADAR PERBANDINGAN ---
     with tab_sim4:
         col_g1, col_g2 = st.columns(2)
         with col_g1:
@@ -1829,15 +1736,7 @@ elif menu == "Simulasi & Grafik":
                 )
                 st.plotly_chart(fig_radar, width="stretch")
 
-    # --- TAB 5: ANIMASI GELOMBANG KONDUKSI PANAS MERAMBAT ---
     with tab_sim5:
-        st.markdown("""
-        <div class="anim-strip">
-            <span class="anim-strip-text"><b>Simulasi Gelombang Konduksi Panas (Hukum Fourier):</b> Kalor merambat dari ujung kiri menuju ujung kanan batang seiring bertambahnya waktu (t).</span>
-            <div class="anim-bars"><span></span><span></span><span></span><span></span><span></span></div>
-        </div>
-        """, unsafe_allow_html=True)
-
         c_sim1, c_sim2 = st.columns([1, 1.4])
         with c_sim1:
             mat_sim = st.selectbox("Pilih Spesimen Uji Konduksi Panas:", df["Nama Material"].tolist())
@@ -1854,31 +1753,18 @@ elif menu == "Simulasi & Grafik":
                 st.success("Status Struktur: Stabil dalam fase padat.")
 
         with c_sim2:
-            jarak_x = np.linspace(0, 10, 60)
+            jarak_x = np.linspace(0, 10, 50)
             alpha = min(k_val / 400.0, 0.95)
             suhu_dist = 25 + (suhu_sumber - 25) * np.exp(-jarak_x / (1.5 + alpha * waktu_detik * 0.4))
-
-            frames_heat = []
-            for t_step in np.linspace(1, max(waktu_detik, 10), 20):
-                y_h = 25 + (suhu_sumber - 25) * np.exp(-jarak_x / (1.2 + alpha * t_step * 0.45))
-                frames_heat.append(go.Frame(data=[
-                    go.Scatter(x=jarak_x, y=y_h, mode="lines", fill="tozeroy", fillcolor="rgba(124, 45, 18, 0.16)", line=dict(color="#7C2D12", width=3.5))
-                ]))
-
-            fig_heat = go.Figure(
-                data=[go.Scatter(x=jarak_x, y=suhu_dist, mode="lines", fill="tozeroy", fillcolor="rgba(124, 45, 18, 0.16)", line=dict(color="#7C2D12", width=3.5))],
-                frames=frames_heat
+            fig_heat = px.line(
+                x=jarak_x, y=suhu_dist,
+                title=f"Profil Distribusi Suhu Sepanjang Batang {mat_sim}",
+                labels={"x": "Jarak dari Sumber Panas (cm)", "y": "Suhu (°C)"}
             )
+            fig_heat.update_traces(line_color="#7C2D12", line_width=3.5)
             fig_heat.update_layout(
-                title=f"Animasi Rambatan Panas Sepanjang Batang {mat_sim}",
-                xaxis=dict(title="Jarak dari Sumber Panas (cm)", range=[0, 10]),
-                yaxis=dict(title="Suhu (°C)", range=[0, max(suhu_sumber * 1.1, 100)]),
-                height=380, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
-                font=dict(family="Lora", size=12, color="#2B2118"),
-                updatemenus=[dict(
-                    type="buttons", showactive=False, x=0.02, y=1.14,
-                    buttons=[dict(label="▶ Rambatkan Panas", method="animate", args=[None, dict(frame=dict(duration=85, redraw=True), fromcurrent=True, loop=True)])]
-                )]
+                height=360, plot_bgcolor="#FFFFFF", paper_bgcolor="#FAF5EC",
+                font=dict(family="Lora", size=12, color="#2B2118")
             )
             st.plotly_chart(fig_heat, width="stretch")
 
