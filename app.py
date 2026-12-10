@@ -13,7 +13,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 
 # ==============================================================================
-# 1. KONFIGURASI HALAMAN & GAYA VISUAL (DARK ACADEMIA SENADA)
+# 1. KONFIGURASI HALAMAN & GAYA VISUAL (DARK ACADEMIA SENADA TANPA BIRU)
 # ==============================================================================
 st.set_page_config(
     page_title="Laboratorium Klasifikasi Material Berdasarkan Sifat Fisis",
@@ -77,7 +77,7 @@ st.markdown("""
     }
 
     /* =========================================================================
-       ANIMASI KHUSUS DI DALAM POP-UP TUTORIAL (SENADA DARK ACADEMIA)
+       ANIMASI & STYLING KHUSUS POP-UP TUTORIAL (SENADA DARK ACADEMIA)
        ========================================================================= */
     @keyframes tutPopSlide {
         0% { opacity: 0; transform: translateY(10px) scale(0.985); }
@@ -96,7 +96,8 @@ st.markdown("""
         50% { box-shadow: 0 6px 22px rgba(182, 143, 84, 0.38); }
     }
 
-    div[data-testid="stDialog"] div[role="dialog"] {
+    div[data-testid="stDialog"] div[role="dialog"],
+    div[data-testid="stDialog"] div[role="dialog"] > div {
         background-color: #F4ECE1 !important;
         border: 2.5px solid #8C6D46 !important;
         border-radius: 8px !important;
@@ -111,6 +112,24 @@ st.markdown("""
     div[data-testid="stDialog"] span:not(button[kind="primary"] *):not(.tut-badge):not(.tut-wave span) {
         color: #2B2118 !important;
     }
+
+    /* Progress bar kustom cokelat-emas pengganti st.progress() biru */
+    .tut-progress-track {
+        width: 100%;
+        height: 8px;
+        background-color: #DFD1BC !important;
+        border: 1px solid #8C6D46 !important;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 0.45rem 0 0.75rem 0;
+    }
+    .tut-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #7C2D12 0%, #B68F54 100%) !important;
+        border-radius: 999px;
+        transition: width 0.35s ease;
+    }
+
     .tut-card {
         background: linear-gradient(180deg, #FAF5EC 0%, #EFE2CE 100%) !important;
         border: 1.5px solid #8C6D46 !important;
@@ -848,7 +867,7 @@ def cari_flowchart_lokal() -> list[str]:
 
 
 # ==============================================================================
-# POP-UP DIALOG TUTORIAL INTERAKTIF (TOMBOL PER TAHAP I - VI + ANIMASI)
+# POP-UP DIALOG TUTORIAL INTERAKTIF (TOMBOL PER TAHAP I - VI + ANIMASI COKELAT)
 # ==============================================================================
 @st.dialog("Panduan Penggunaan Laboratorium (Tahap I – VI)", width="large")
 def tampilkan_popup_tutorial():
@@ -865,7 +884,13 @@ def tampilkan_popup_tutorial():
                 st.session_state.tutorial_step = idx_s
                 st.rerun()
 
-    st.progress((step_idx + 1) / total_steps)
+    # Progress bar kustom cokelat-emas (menggantikan st.progress() yang berwarna biru)
+    persen_progress = int(((step_idx + 1) / total_steps) * 100)
+    st.markdown(f"""
+    <div class="tut-progress-track">
+        <div class="tut-progress-fill" style="width: {persen_progress}%;"></div>
+    </div>
+    """, unsafe_allow_html=True)
 
     # Kartu tutorial dengan animasi khusus di dalam pop-up
     st.markdown(f"""
