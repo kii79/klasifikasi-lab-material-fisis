@@ -76,6 +76,48 @@ st.markdown("""
         color: #2B2118 !important;
     }
 
+    /* Styling Dialog / Pop-up Tutorial */
+    div[data-testid="stDialog"] div[role="dialog"] {
+        background-color: #F4ECE1 !important;
+        border: 2.5px solid #8C6D46 !important;
+        border-radius: 8px !important;
+        color: #2B2118 !important;
+    }
+    div[data-testid="stDialog"] p,
+    div[data-testid="stDialog"] h1,
+    div[data-testid="stDialog"] h2,
+    div[data-testid="stDialog"] h3,
+    div[data-testid="stDialog"] li,
+    div[data-testid="stDialog"] span:not(button[kind="primary"] *) {
+        color: #2B2118 !important;
+    }
+    .tut-card {
+        background-color: #FAF5EC !important;
+        border: 1.5px solid #B68F54 !important;
+        border-left: 6px solid #7C2D12 !important;
+        border-radius: 6px;
+        padding: 1.1rem 1.25rem;
+        margin: 0.6rem 0 1rem 0;
+    }
+    .tut-badge {
+        display: inline-block;
+        background-color: #7C2D12 !important;
+        color: #F9F2E7 !important;
+        font-family: 'Cinzel', serif !important;
+        font-size: 0.78rem;
+        padding: 0.22rem 0.7rem;
+        border-radius: 3px;
+        border: 1px solid #D4AF37 !important;
+        margin-bottom: 0.5rem;
+    }
+    .tut-heading {
+        font-family: 'Cinzel', serif !important;
+        font-size: 1.15rem;
+        font-weight: 800 !important;
+        color: #3E2723 !important;
+        margin-bottom: 0.45rem;
+    }
+
     div[data-testid="stVerticalBlockBorderWrapper"],
     div[data-testid="stForm"] {
         background-color: #FAF5EC !important;
@@ -390,6 +432,72 @@ CATEGORY_INFO = {
     }
 }
 
+TUTORIAL_STEPS = [
+    {
+        "tahap": "TAHAP I DARI VI • MENU BERANDA",
+        "judul": "1. Eksplorasi Katalog & Perbandingan Material",
+        "menu_target": "Beranda",
+        "deskripsi": (
+            "Pada halaman <b>Beranda</b>, Anda dapat melihat ringkasan <b>200 spesimen material</b> dari <b>10 golongan</b>, "
+            "membandingkan dua spesimen secara berdampingan (Head-to-Head), memutar visualisasi <b>kisi kristal 3D</b>, "
+            "serta membuka rincian setiap golongan material."
+        ),
+        "tips": "Gunakan tombol 'Simpan Hasil Perbandingan Ini ke Riwayat' jika ingin menyimpan hasil perbandingan untuk diunduh nanti."
+    },
+    {
+        "tahap": "TAHAP II DARI VI • MENU DATA MATERIAL",
+        "judul": "2. Pencarian Spesimen, Input Baru & Save As File",
+        "menu_target": "Data Material",
+        "deskripsi": (
+            "Masuk ke menu <b>Data Material</b> untuk menyaring data berdasarkan nama, kode sampel, golongan, maupun sifat kelistrikan. "
+            "Anda juga bisa mengetik nama file sendiri dan menekan <b>Save As File (.xlsx / .csv)</b>, menambahkan spesimen baru, "
+            "atau mengimpor dataset mandiri."
+        ),
+        "tips": "Semua aktivitas yang Anda simpan akan terkumpul di tab 'Riwayat & Save As File'."
+    },
+    {
+        "tahap": "TAHAP III DARI VI • MENU KLASIFIKASI",
+        "judul": "3. Prediksi Golongan Material dengan Machine Learning",
+        "menu_target": "Klasifikasi",
+        "deskripsi": (
+            "Di menu <b>Klasifikasi</b>, atur 6 parameter fisis (Densitas, Konduktivitas Termal, Modulus Young, Titik Leleh, "
+            "Kekerasan, dan Indeks Kilap) menggunakan slider atau tombol <b>Preset Laboratorium</b>. "
+            "Model <b>Random Forest</b> akan langsung memprediksi golongan material beserta <b>3 spesimen termirip</b>."
+        ),
+        "tips": "Coba klik tombol 'Preset: Tungsten' atau 'Preset: Kaca Borosilikat' untuk melihat simulasi instan."
+    },
+    {
+        "tahap": "TAHAP IV DARI VI • MENU VISUAL & KAMERA",
+        "judul": "4. Pemindaian Permukaan via Webcam atau Unggah Foto",
+        "menu_target": "Visual & Kamera",
+        "deskripsi": (
+            "Menu <b>Visual & Kamera</b> menganalisis tingkat kecerahan, saturasi, dan pantulan spekular (indeks kilap) "
+            "dari foto atau tangkapan kamera langsung untuk mengestimasi apakah permukaan sampel termasuk Logam, Kaca, Polimer, atau Komposit."
+        ),
+        "tips": "Pastikan pencahayaan cukup saat menggunakan mode Kamera Webcam Langsung."
+    },
+    {
+        "tahap": "TAHAP V DARI VI • MENU SIMULASI & GRAFIK",
+        "judul": "5. 4 Simulasi Eksperimen Fisika & Peta Ashby",
+        "menu_target": "Simulasi & Grafik",
+        "deskripsi": (
+            "Lakukan pengujian fisika secara interaktif pada 5 tab tersedia: <b>Uji Daya Apung Archimedes</b> (terapung/melayang/tenggelam), "
+            "<b>Rangkaian Listrik Hukum Ohm</b>, <b>Uji Tarik Hukum Hooke</b>, <b>Peta Ashby & Grafik Radar</b>, serta <b>Konduksi Panas</b>."
+        ),
+        "tips": "Ubah jenis fluida (Air Murni hingga Raksa) pada uji Archimedes untuk melihat perubahan posisi balok."
+    },
+    {
+        "tahap": "TAHAP VI DARI VI • MENU PANDUAN & ABOUT US",
+        "judul": "6. Flowchart Sistem, Evaluasi Model AI & Kuis",
+        "menu_target": "Panduan & About Us",
+        "deskripsi": (
+            "Buka menu <b>Panduan & About Us</b> untuk melihat <b>Diagram Alir (Flowchart)</b> lengkap, landasan rumus fisika, "
+            "<b>Confusion Matrix & Akurasi Model</b>, kamus istilah fisika, kuis evaluasi, serta asisten <b>ATH-Bot</b>."
+        ),
+        "tips": "Anda dapat membuka kembali pop-up tutorial ini kapan saja melalui tombol 'Buka Tutorial Panduan' di atas."
+    },
+]
+
 @st.cache_data
 def generate_200_materials() -> pd.DataFrame:
     np.random.seed(42)
@@ -678,6 +786,55 @@ def cari_flowchart_lokal() -> list[str]:
     return flowchart_files
 
 
+# ==============================================================================
+# POP-UP DIALOG TUTORIAL INTERAKTIF (TAHAP I - VI)
+# ==============================================================================
+@st.dialog("Panduan Penggunaan Laboratorium (Tahap I – VI)", width="large")
+def tampilkan_popup_tutorial():
+    step_idx = st.session_state.tutorial_step
+    total_steps = len(TUTORIAL_STEPS)
+    current = TUTORIAL_STEPS[step_idx]
+
+    st.progress((step_idx + 1) / total_steps)
+    st.markdown(f"""
+    <div class="tut-card">
+        <div class="tut-badge">{current['tahap']}</div>
+        <div class="tut-heading">{current['judul']}</div>
+        <div style="font-size:0.95rem; line-height:1.65; margin-bottom:0.65rem;">
+            {current['deskripsi']}
+        </div>
+        <div style="font-size:0.87rem; background:#EFE2CE; padding:0.55rem 0.8rem; border-radius:4px; border:1px dashed #8C6D46;">
+            <b>Tips Praktikum:</b> {current['tips']}
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    c_prev, c_skip, c_go, c_next = st.columns([1, 1.1, 1.4, 1.1])
+    with c_prev:
+        if st.button("◀ Kembali", disabled=(step_idx == 0), key="tut_prev", width="stretch"):
+            st.session_state.tutorial_step -= 1
+            st.rerun()
+    with c_skip:
+        if st.button("Tutup Panduan", key="tut_close", width="stretch"):
+            st.session_state.show_tutorial = False
+            st.rerun()
+    with c_go:
+        if st.button(f"Buka Menu {current['menu_target']}", key="tut_jump", width="stretch"):
+            st.session_state.active_menu = current["menu_target"]
+            st.session_state.show_tutorial = False
+            st.rerun()
+    with c_next:
+        if step_idx < total_steps - 1:
+            if st.button("Lanjut ▶", type="primary", key="tut_next", width="stretch"):
+                st.session_state.tutorial_step += 1
+                st.rerun()
+        else:
+            if st.button("Mulai Eksplorasi ✔", type="primary", key="tut_finish", width="stretch"):
+                st.session_state.show_tutorial = False
+                st.session_state.tutorial_step = 0
+                st.rerun()
+
+
 if "df_mat" not in st.session_state:
     st.session_state.df_mat = generate_200_materials()
 if "active_menu" not in st.session_state:
@@ -690,6 +847,10 @@ if "saved_records" not in st.session_state:
     st.session_state.saved_records = []
 if "saved_materials_detail" not in st.session_state:
     st.session_state.saved_materials_detail = pd.DataFrame()
+if "show_tutorial" not in st.session_state:
+    st.session_state.show_tutorial = True
+if "tutorial_step" not in st.session_state:
+    st.session_state.tutorial_step = 0
 
 default_sliders = {
     "sl_dens": 2.70,
@@ -704,6 +865,9 @@ for k_s, v_s in default_sliders.items():
         st.session_state[k_s] = v_s
 
 df = st.session_state.df_mat
+
+if st.session_state.show_tutorial:
+    tampilkan_popup_tutorial()
 
 # ==============================================================================
 # 3. HERO BANNER & NAVIGASI TERPUSAT
@@ -720,13 +884,13 @@ st.markdown("""
         <span class="hero-tag-item">200 Spesimen Arsip</span>
         <span class="hero-tag-item">Klasifikasi AI & Preset Lab</span>
         <span class="hero-tag-item">Save As Hasil Pencarian (.xlsx / .csv)</span>
-        <span class="hero-tag-item">Flowchart & Simulasi Fisika</span>
+        <span class="hero-tag-item">Tutorial Interaktif Tahap I–VI</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 menu_items = ["Beranda", "Data Material", "Klasifikasi", "Visual & Kamera", "Simulasi & Grafik", "Panduan & About Us"]
-nav_cols = st.columns(len(menu_items))
+nav_cols = st.columns([1, 1.15, 1, 1.1, 1.15, 1.25, 1.15])
 for idx, item_name in enumerate(menu_items):
     with nav_cols[idx]:
         btn_type = "primary" if st.session_state.active_menu == item_name else "secondary"
@@ -734,6 +898,12 @@ for idx, item_name in enumerate(menu_items):
         if st.button(label_nav, key=f"nav_{item_name}", type=btn_type, width="stretch"):
             st.session_state.active_menu = item_name
             st.rerun()
+
+with nav_cols[-1]:
+    if st.button("📖 Tutorial Web", key="btn_open_tutorial", width="stretch"):
+        st.session_state.tutorial_step = 0
+        st.session_state.show_tutorial = True
+        st.rerun()
 
 menu = st.session_state.active_menu
 st.markdown("<hr style='border: 1px solid #C5A880; margin: 0.9rem 0 1.2rem 0;'>", unsafe_allow_html=True)
