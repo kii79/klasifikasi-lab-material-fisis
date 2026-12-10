@@ -498,7 +498,7 @@ def _muat_font_pil(ukuran: int, bold: bool = False):
 
 @st.cache_data
 def buat_gambar_flowchart_bawaan() -> bytes:
-    """Menghasilkan gambar Diagram Alir Lengkap (Dark Academia) secara otomatis agar langsung tampil di Cloud."""
+    """Menghasilkan gambar Diagram Alir Lengkap (Dark Academia) secara otomatis."""
     W, H = 1920, 1080
     img = Image.new("RGB", (W, H), "#F4ECE1")
     draw = ImageDraw.Draw(img)
@@ -610,10 +610,10 @@ def buat_gambar_flowchart_bawaan() -> bytes:
         ]),
         ("MENU PANDUAN\n& ABOUT US", [
             "1. Flowchart &\nLandasan Teori",
-            "2. Galeri Foto\nDokumentasi",
-            "3. Evaluasi Model\n(Confusion Matrix)",
-            "4. Identitas Fisika B\n& Lisensi Data",
-            "Kamus, Kuis &\nTanya ATH-Bot"
+            "2. Evaluasi Model\n(Confusion Matrix)",
+            "3. Identitas Fisika B\n& Lisensi Data",
+            "4. Kamus Fisika\nMaterial",
+            "Kuis & Tanya\nATH-Bot"
         ])
     ]
 
@@ -656,48 +656,26 @@ def buat_gambar_flowchart_bawaan() -> bytes:
     return buf.getvalue()
 
 
-def cari_gambar_lokal() -> tuple[list[str], list[str]]:
-    """Memindai file flowchart dan foto dokumentasi asli yang diunggah di repositori."""
+def cari_flowchart_lokal() -> list[str]:
+    """Memindai file gambar flowchart asli jika diunggah di repositori."""
     ekstensi = (".png", ".jpg", ".jpeg", ".webp")
     flowchart_files = []
-    doc_files = []
     seen_paths = set()
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    search_dirs = [
-        base_dir,
-        os.path.join(base_dir, "dokumentasi"),
-        os.path.join(base_dir, "assets"),
-        os.path.join(base_dir, "images"),
-        os.getcwd(),
-    ]
+    search_dirs = [base_dir, os.path.join(base_dir, "assets"), os.path.join(base_dir, "images"), os.getcwd()]
 
-    all_images = []
     for folder in search_dirs:
         if os.path.isdir(folder):
             for fname in sorted(os.listdir(folder)):
-                if fname.lower().endswith(ekstensi):
+                low = fname.lower()
+                if low.endswith(ekstensi) and ("flow" in low or "diagram" in low or "alur" in low or "bagan" in low):
                     full_path = os.path.abspath(os.path.join(folder, fname))
                     if full_path not in seen_paths:
                         seen_paths.add(full_path)
-                        all_images.append(full_path)
+                        flowchart_files.append(full_path)
 
-    for full_path in all_images:
-        low = os.path.basename(full_path).lower()
-        is_flowchart = (
-            "flow" in low
-            or "diagram" in low
-            or "alur" in low
-            or "eqbmu4" in low
-            or "gemini_generated" in low
-            or "bagan" in low
-        )
-        if is_flowchart:
-            flowchart_files.append(full_path)
-        else:
-            doc_files.append(full_path)
-
-    return flowchart_files, doc_files
+    return flowchart_files
 
 
 if "df_mat" not in st.session_state:
@@ -742,7 +720,7 @@ st.markdown("""
         <span class="hero-tag-item">200 Spesimen Arsip</span>
         <span class="hero-tag-item">Klasifikasi AI & Preset Lab</span>
         <span class="hero-tag-item">Save As Hasil Pencarian (.xlsx / .csv)</span>
-        <span class="hero-tag-item">Flowchart & Dokumentasi Proyek</span>
+        <span class="hero-tag-item">Flowchart & Simulasi Fisika</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1546,27 +1524,26 @@ elif menu == "Simulasi & Grafik":
             st.plotly_chart(fig_heat, width="stretch")
 
 # ==============================================================================
-# HALAMAN 6: PANDUAN, FLOWCHART, GALERI DOKUMENTASI & ABOUT US
+# HALAMAN 6: PANDUAN, FLOWCHART, EVALUASI MODEL & ABOUT US
 # ==============================================================================
 elif menu == "Panduan & About Us":
     st.markdown("""
     <div class="section-box">
-        <div class="section-box-title">Flowchart Sistem, Dokumentasi Proyek, Evaluasi Model & About Us</div>
-        <div class="section-box-sub">Diagram alir lengkap aplikasi, galeri dokumentasi pengerjaan, pengujian model AI, serta lisensi proyek.</div>
+        <div class="section-box-title">Flowchart Sistem, Evaluasi Model AI & About Us</div>
+        <div class="section-box-sub">Diagram alir lengkap aplikasi, pengujian performa model AI, landasan teori fisika, serta lisensi proyek.</div>
     </div>
     """, unsafe_allow_html=True)
 
-    tab_metodologi, tab_galeri, tab_evaluasi, tab_about, tab_kamus, tab_kuis, tab_tanya = st.tabs([
+    tab_metodologi, tab_evaluasi, tab_about, tab_kamus, tab_kuis, tab_tanya = st.tabs([
         "1. Flowchart & Metodologi",
-        "2. Foto Dokumentasi",
-        "3. Evaluasi Model AI",
-        "4. Kelompok & Lisensi",
+        "2. Evaluasi Model AI",
+        "3. Kelompok & Lisensi",
         "Kamus Fisika",
         "Kuis",
         "Tanya ATH-Bot"
     ])
 
-    flowchart_lokal, doc_lokal = cari_gambar_lokal()
+    flowchart_lokal = cari_flowchart_lokal()
 
     with tab_metodologi:
         with st.container(border=True):
@@ -1641,47 +1618,6 @@ elif menu == "Panduan & About Us":
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
-
-    with tab_galeri:
-        with st.container(border=True):
-            st.markdown("### Galeri Foto Dokumentasi Pengerjaan & Pengujian Sistem")
-            doc_tampil = False
-            if doc_lokal:
-                cols_doc = st.columns(2)
-                idx_valid = 0
-                for d_path in doc_lokal:
-                    try:
-                        with Image.open(d_path) as img_doc:
-                            rgb_doc = img_doc.convert("RGB")
-                            with cols_doc[idx_valid % 2]:
-                                st.image(
-                                    rgb_doc,
-                                    caption=f"Dokumentasi {idx_valid + 1}: {os.path.basename(d_path)}",
-                                    width="stretch"
-                                )
-                            idx_valid += 1
-                            doc_tampil = True
-                    except Exception:
-                        pass
-
-            if not doc_tampil:
-                st.info(
-                    "Belum ada file foto dokumentasi asli (.jpg / .png) yang terdeteksi di repositori GitHub. "
-                    "Unggah foto dokumentasi asli Anda ke repositori GitHub (Add file -> Upload files) agar tampil permanen di sini, "
-                    "atau pilih foto sementara di bawah ini:"
-                )
-
-            up_docs = st.file_uploader(
-                "Unggah Foto Dokumentasi Sementara (bisa pilih lebih dari satu):",
-                type=["png", "jpg", "jpeg", "webp"],
-                accept_multiple_files=True,
-                key="up_doc_gallery"
-            )
-            if up_docs:
-                cols_up_doc = st.columns(2)
-                for idx_u, f_u in enumerate(up_docs):
-                    with cols_up_doc[idx_u % 2]:
-                        st.image(f_u, caption=f"Dokumentasi Unggahan: {f_u.name}", width="stretch")
 
     with tab_evaluasi:
         with st.container(border=True):
@@ -1834,4 +1770,4 @@ elif menu == "Panduan & About Us":
                 elif "kelompok" in t_low or "pembuat" in t_low or "siapa" in t_low:
                     st.info("**ATH-Bot:** Aplikasi ini dikembangkan untuk mata kuliah **Algoritma dan Pemrograman** oleh kelompok Kelas Fisika B: **Azkia Alika Reisyam**, **Thalita Diana Male**, dan **Hytalita Dwi Aprilia Efendi**.")
                 else:
-                    st.info("**ATH-Bot:** Gunakan menu **Data Material** untuk mencari dan melakukan Save As data spesimen, **Klasifikasi** untuk menguji sifat fisis, atau **Panduan & About Us** untuk melihat Flowchart dan Foto Dokumentasi.")
+                    st.info("**ATH-Bot:** Gunakan menu **Data Material** untuk mencari dan melakukan Save As data spesimen, **Klasifikasi** untuk menguji sifat fisis, atau **Panduan & About Us** untuk melihat Flowchart dan Evaluasi Model.")
